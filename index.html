@@ -688,7 +688,6 @@
           ><input
             class="txt"
             id="amCal"
-            list="calList"
             autocomplete="off"
             autocapitalize="off"
             spellcheck="false"
@@ -712,7 +711,7 @@
         <div class="rows">
           <div class="fld">
             <label for="hlBullet">Bullet</label
-            ><input class="txt" id="hlBullet" list="dlBullet" autocomplete="off" placeholder="Sierra MatchKing HPBT" />
+            ><input class="txt" id="hlBullet" autocomplete="off" placeholder="Sierra MatchKing HPBT" />
           </div>
           <div class="row">
             <label for="hlWt">Bullet weight</label><input class="num" id="hlWt" inputmode="decimal" /><span
@@ -722,7 +721,7 @@
           </div>
           <div class="fld">
             <label for="hlPowder">Powder</label
-            ><input class="txt" id="hlPowder" list="dlPowder" autocomplete="off" placeholder="Make and name" />
+            ><input class="txt" id="hlPowder" autocomplete="off" placeholder="Make and name" />
           </div>
           <div class="row">
             <label for="hlCharge">Charge</label><input class="num" id="hlCharge" inputmode="decimal" /><span
@@ -732,11 +731,11 @@
           </div>
           <div class="fld">
             <label for="hlPrimer">Primer</label
-            ><input class="txt" id="hlPrimer" list="dlPrimer" autocomplete="off" placeholder="Make and type" />
+            ><input class="txt" id="hlPrimer" autocomplete="off" placeholder="Make and type" />
           </div>
           <div class="fld">
             <label for="hlCase">Brass</label
-            ><input class="txt" id="hlCase" list="dlCase" autocomplete="off" placeholder="Make, how many firings" />
+            ><input class="txt" id="hlCase" autocomplete="off" placeholder="Make, how many firings" />
           </div>
           <div class="row">
             <label for="hlCoal">COAL</label><input class="num" id="hlCoal" inputmode="decimal" />
@@ -954,7 +953,7 @@
         <div class="fld"><label for="leWhen">When</label><input class="txt" id="leWhen" type="datetime-local" /></div>
         <div class="fld">
           <label for="lePlace">Where</label
-          ><input class="txt" id="lePlace" list="dlPlace" autocomplete="off" placeholder="Range or estate" />
+          ><input class="txt" id="lePlace" autocomplete="off" placeholder="Range or estate" />
         </div>
         <div class="fld">
           <label for="leRifle">Rifle</label
@@ -1182,13 +1181,6 @@
       </div>
     </main>
 
-    <datalist id="calList"></datalist>
-    <datalist id="dlBullet"></datalist>
-    <datalist id="dlPowder"></datalist>
-    <datalist id="dlPrimer"></datalist>
-    <datalist id="dlCase"></datalist>
-    <datalist id="dlPlace"></datalist>
-
     <nav class="tabs" aria-label="Sections">
       <div class="tabs-in">
         <button type="button" class="tab" data-tab="vIn">
@@ -1292,6 +1284,7 @@
     <script src="js/chrono.js"></script>
     <script src="js/log.js"></script>
     <script src="js/looks.js"></script>
+    <script src="js/suggest.js"></script>
     <script src="js/backup.js"></script>
     <script src="js/sync.js"></script>
     <script src="js/main.js"></script>

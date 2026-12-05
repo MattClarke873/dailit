@@ -203,57 +203,6 @@ $("ceDel").addEventListener("click", function () {
   closeCal();
 });
 
-/* ===== typed autofill =====
-   Calibre: the list of calibres. Load fields and places: what you have typed before, so the same thing is spelt the same. */
-function fillList(id, values) {
-  var seen = {},
-    h = "";
-  values.forEach(function (v) {
-    v = String(v || "").trim();
-    var k = v.toLowerCase();
-    if (!v || seen[k]) return;
-    seen[k] = true;
-    h += '<option value="' + esc(v) + '"></option>';
-  });
-  $(id).innerHTML = h;
-}
-function fillAmmoLists() {
-  fillList(
-    "calList",
-    live(DB.cals)
-      .map(function (c) {
-        return c.name;
-      })
-      .sort(),
-  );
-  var ss = live(DB.stock);
-  [
-    ["dlBullet", "bullet"],
-    ["dlPowder", "powder"],
-    ["dlPrimer", "primer"],
-    ["dlCase", "case"],
-  ].forEach(function (f) {
-    fillList(
-      f[0],
-      ss.map(function (s) {
-        return s[f[1]];
-      }),
-    );
-  });
-}
-function fillPlaceList() {
-  fillList(
-    "dlPlace",
-    live(DB.log)
-      .sort(function (a, b) {
-        return a.when < b.when ? 1 : -1;
-      })
-      .map(function (x) {
-        return x.place;
-      }),
-  );
-}
-
 /* The calibre line under the ammo's Calibre box: what it matched, or how to fix it. */
 function paintAmmoCal() {
   var text = $("amCal").value.trim(),

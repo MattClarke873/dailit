@@ -1728,6 +1728,38 @@ h2,
   background-image: none;
 }
 
+/* typed autofill list under a text box */
+.sugg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0 2px;
+}
+.sugg button {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  background: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:root[data-look="a"] .sugg button {
+  border-radius: 10px;
+  border-color: var(--steel);
+}
+:root[data-look="b"] .sugg button {
+  border-radius: 0;
+  border-width: 2px;
+  background: var(--ground);
+}
+
 @media print {
   /* always print in day colours */
   :root[data-theme="night"],

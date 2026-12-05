@@ -1,5 +1,5 @@
 // Dial it — offline cache. Bump VERSION when you change any file.
-const VERSION = "dialit-v12";
+const VERSION = "dialit-v13";
 const FILES = [
   "./",
   "./index.html",
@@ -22,6 +22,7 @@ const FILES = [
   "./js/nav.js",
   "./js/dial.js",
   "./js/looks.js",
+  "./js/suggest.js",
   "./js/air.js",
   "./js/results.js",
   "./js/photo.js",

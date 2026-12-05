@@ -174,7 +174,6 @@ function openAmmo(id) {
   $("amName").value = AM.name;
   var ac = calOf(AM);
   $("amCal").value = ac ? ac.name : AM.cal || "";
-  fillAmmoLists();
   paintAmmoCal();
   HL_FIELDS.forEach(function (k) {
     $("hl" + k.charAt(0).toUpperCase() + k.slice(1)).value = AM[k] || "";

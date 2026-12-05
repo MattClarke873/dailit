@@ -63,6 +63,14 @@ Settings › Design picks how the app looks and how the Dial works:
 
 Each design is saved on this phone only, so a second phone can use a different one.
 
+## Typed autofill
+
+Text boxes suggest what you've typed before, as buttons under the box. Tap one to use it.
+
+- Ammo: Name (picking ammo you already have fills in its calibre and recipe on new ammo), Calibre (from Settings), Bullet, Powder, Primer, Brass, Batch, and the Note on a stock change.
+- Rifle: Rifle and scope, Load.
+- Chrono: Note. Log: Place.
+
 ## Night mode
 
 The moon button on the Dial tab switches to red on black, to keep your night vision, in any design. Press it again for day.
