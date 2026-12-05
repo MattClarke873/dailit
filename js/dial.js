@@ -1,11 +1,14 @@
 /* Dial it: Dial screen: target, angle, wind clock, where it hit, phone sensors. */
 "use strict";
 
-/* ===== theme: day, or night (red on black) ===== */
+/* ===== theme: day, or night (red on black), over the design picked in Settings ===== */
+var LOOK_BG = { orig: "#E4E7DC", a: "#B59D78", b: "#E3D9A5" };
 function applyTheme() {
-  var night = L.theme === "night";
+  var night = L.theme === "night",
+    look = LOOK_BG[L.look] ? L.look : "orig";
   document.documentElement.setAttribute("data-theme", night ? "night" : "day");
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", night ? "#0a0303" : "#E4E7DC");
+  document.documentElement.setAttribute("data-look", look);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", night ? "#0a0303" : LOOK_BG[look]);
   $("themeBtn").setAttribute("aria-pressed", String(night));
 }
 $("themeBtn").addEventListener("click", function () {
@@ -51,6 +54,7 @@ function paintDial() {
   paintPad();
   paintClock();
   check();
+  paintLook();
 }
 document.querySelectorAll(".seg[data-lkey]").forEach(function (seg) {
   var key = seg.getAttribute("data-lkey");
@@ -89,6 +93,7 @@ $("openPhoto").addEventListener("click", function () {
     paintPad();
     paintClock();
     check();
+    paintLive();
   });
 });
 
@@ -200,6 +205,7 @@ $("clock").addEventListener("click", function (e) {
     L.windClock = (L.windClock % 12) + 1;
     saveL();
     paintClock();
+    paintLive();
     return;
   }
   var r = this.getBoundingClientRect(),
@@ -211,6 +217,7 @@ $("clock").addEventListener("click", function (e) {
   L.windClock = h === 0 ? 12 : h;
   saveL();
   paintClock();
+  paintLive();
 });
 
 /* ===== phone sensors ===== */
@@ -363,5 +370,7 @@ function check() {
   else if (!(mV >= 0) || !(mH >= 0)) msg = "Miss amounts must be 0 or more.";
   $("err").textContent = msg;
   $("go").disabled = !!msg;
+  $("go").textContent =
+    L.look === "orig" ? "Work out clicks" : mV > 0 || mH > 0 ? "Work out the correction" : "Show full details";
   return !msg;
 }

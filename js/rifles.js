@@ -35,6 +35,11 @@ function roundsLine(p) {
   if (bl > 0) t += ", " + Math.max(0, Math.round(100 - (n / bl) * 100)) + "% barrel left";
   return { text: t, due: due, worn: bl > 0 && n >= bl * 0.9 };
 }
+/* First line of a rifle's notes, cut short for the list. */
+function noteSnip(t) {
+  var s = String(t).split(/\n/)[0].trim();
+  return s.length > 70 ? s.slice(0, 68) + "…" : s;
+}
 function renderRifles() {
   var ps = live(DB.profiles).sort(function (a, b) {
     return (a.name || "").localeCompare(b.name || "");
@@ -61,6 +66,7 @@ function renderRifles() {
       esc(rifleSummary(p)) +
       "<br>" +
       esc(rl.text) +
+      (p.notes ? '<br><span class="note-line">Notes: ' + esc(noteSnip(p.notes)) + "</span>" : "") +
       "</div></button>" +
       '<button type="button" class="icon-btn" data-edit="' +
       esc(p.id) +
@@ -102,6 +108,7 @@ function openRifle(id) {
   $("reMvT").value = RE.mvT || "";
   $("reTS").value = RE.tSens || "";
   $("reSg").value = RE.sg || "1.5";
+  $("reNotes").value = RE.notes || "";
   if (!RE.mvTU) RE.mvTU = "C";
   var h = '<option value="">None</option>';
   live(DB.stock).forEach(function (s) {
@@ -213,6 +220,7 @@ function readRE() {
   RE.mvT = $("reMvT").value.trim();
   RE.tSens = $("reTS").value.trim();
   RE.sg = $("reSg").value.trim();
+  RE.notes = $("reNotes").value.trim();
 }
 $("tRun").addEventListener("click", function () {
   readRE();

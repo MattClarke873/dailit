@@ -57,17 +57,57 @@
         <div class="chg">Air</div>
       </button>
 
+      <section class="readout" id="readout" hidden aria-label="Clicks for this shot">
+        <div class="lcd" aria-live="polite">
+          <div class="ro-grid">
+            <div>
+              <div class="k" id="roEk">Elevation</div>
+              <div class="v" id="roE">–</div>
+              <div class="x" id="roEx"></div>
+            </div>
+            <div>
+              <div class="k" id="roWk">Windage</div>
+              <div class="v" id="roW">–</div>
+              <div class="x" id="roWx"></div>
+            </div>
+          </div>
+          <div class="ro-foot"><span id="roHold"></span><span id="roMach"></span></div>
+        </div>
+      </section>
+
+      <section class="rcard" id="rcard" hidden aria-label="Range card">
+        <div id="rcTable"></div>
+      </section>
+
       <div class="rows flush">
         <div class="row">
           <label for="dist">Target at</label>
-          <input class="num" id="dist" inputmode="decimal" autocomplete="off" />
+          <button type="button" class="stepb" data-step="dist" data-d="-1" aria-label="Range down">−</button
+          ><input class="num" id="dist" inputmode="decimal" autocomplete="off" /><button
+            type="button"
+            class="stepb"
+            data-step="dist"
+            data-d="1"
+            aria-label="Range up"
+          >
+            +
+          </button>
           <div class="seg" role="group" aria-label="Target distance unit" data-lkey="distU">
             <button type="button" data-v="m">m</button><button type="button" data-v="yd">yd</button>
           </div>
         </div>
         <div class="row">
           <label for="ang">Angle up or down</label>
-          <input class="num sm" id="ang" inputmode="decimal" autocomplete="off" aria-describedby="angHelp" />
+          <button type="button" class="stepb" data-step="ang" data-d="-1" aria-label="Angle down">−</button
+          ><input class="num sm" id="ang" inputmode="decimal" autocomplete="off" aria-describedby="angHelp" /><button
+            type="button"
+            class="stepb"
+            data-step="ang"
+            data-d="1"
+            aria-label="Angle up"
+          >
+            +
+          </button>
           <span style="font-size: 15px; color: var(--muted)">°</span>
           <button type="button" class="ghost small-btn" id="measAng" style="height: 40px; padding: 0 14px">
             Measure
@@ -101,7 +141,16 @@
         <div class="wind-r">
           <div class="line">
             <label for="windS" class="lb" style="flex: 1">Wind</label>
-            <input class="num sm" id="windS" inputmode="decimal" autocomplete="off" />
+            <button type="button" class="stepb" data-step="windS" data-d="-1" aria-label="Wind down">−</button
+            ><input class="num sm" id="windS" inputmode="decimal" autocomplete="off" /><button
+              type="button"
+              class="stepb"
+              data-step="windS"
+              data-d="1"
+              aria-label="Wind up"
+            >
+              +
+            </button>
           </div>
           <div class="seg sm" role="group" aria-label="Wind unit" data-lkey="windU" style="align-self: flex-start">
             <button type="button" data-v="mph">mph</button><button type="button" data-v="ms">m/s</button
@@ -114,57 +163,67 @@
         </div>
       </div>
 
-      <div class="hit-head">
-        <div>
-          <h2>Where did it hit?</h2>
-          <p>
-            Tap the spot, type it in, or
-            <button type="button" class="linkish" id="openPhoto" style="padding: 0; font-size: 14px">use a photo</button
-            >.
-          </p>
-        </div>
-        <div class="seg" role="group" aria-label="Miss unit" data-lkey="missU">
-          <button type="button" data-v="mm">mm</button><button type="button" data-v="in">in</button
-          ><button type="button" data-v="cm">cm</button>
-        </div>
+      <div class="dial-acts" id="dialActs" hidden>
+        <button type="button" class="ghost" id="fixMiss" aria-expanded="false" aria-controls="missBox">
+          Fix a miss
+        </button>
+        <button type="button" class="solid" id="logHere">Log this shot</button>
       </div>
 
-      <div class="hit">
-        <button type="button" class="pad" id="pad" aria-label="Tap where the shot hit. Centre is your aim point.">
-          <svg viewBox="0 0 168 168" aria-hidden="true">
-            <circle cx="84" cy="84" r="82" fill="#F2F4EE" stroke="#1E2A1F" stroke-width="1.5"></circle>
-            <circle cx="84" cy="84" r="41" fill="none" stroke="#B9BFB0" stroke-width="1"></circle>
-            <line x1="84" y1="2" x2="84" y2="166" stroke="#1E2A1F" stroke-width="1"></line>
-            <line x1="2" y1="84" x2="166" y2="84" stroke="#1E2A1F" stroke-width="1"></line>
-            <circle cx="84" cy="84" r="3" fill="#1E2A1F"></circle>
-            <line
-              id="hitLine"
-              x1="84"
-              y1="84"
-              x2="84"
-              y2="84"
-              stroke="#C24A0A"
-              stroke-width="1.5"
-              stroke-dasharray="3 3"
-            ></line>
-            <circle id="hitDot" cx="84" cy="84" r="7" fill="#C24A0A"></circle>
-            <text id="padScale" x="84" y="160" text-anchor="middle" font-size="10" fill="#4A5547"></text>
-          </svg>
-        </button>
-        <div class="miss">
-          <div class="grp">
-            <div class="seg dir sm" role="group" aria-label="Up or down" data-lkey="vDir">
-              <button type="button" data-v="high">High</button><button type="button" data-v="low">Low</button>
-            </div>
-            <label for="missV" class="sr">Up or down amount</label>
-            <input class="big" id="missV" inputmode="decimal" autocomplete="off" />
+      <div id="missBox">
+        <div class="hit-head">
+          <div>
+            <h2>Where did it hit?</h2>
+            <p>
+              Tap the spot, type it in, or
+              <button type="button" class="linkish" id="openPhoto" style="padding: 0; font-size: 14px">
+                use a photo</button
+              >.
+            </p>
           </div>
-          <div class="grp">
-            <div class="seg dir sm" role="group" aria-label="Left or right" data-lkey="hDir">
-              <button type="button" data-v="left">Left</button><button type="button" data-v="right">Right</button>
+          <div class="seg" role="group" aria-label="Miss unit" data-lkey="missU">
+            <button type="button" data-v="mm">mm</button><button type="button" data-v="in">in</button
+            ><button type="button" data-v="cm">cm</button>
+          </div>
+        </div>
+
+        <div class="hit">
+          <button type="button" class="pad" id="pad" aria-label="Tap where the shot hit. Centre is your aim point.">
+            <svg viewBox="0 0 168 168" aria-hidden="true">
+              <circle cx="84" cy="84" r="82" fill="#F2F4EE" stroke="#1E2A1F" stroke-width="1.5"></circle>
+              <circle cx="84" cy="84" r="41" fill="none" stroke="#B9BFB0" stroke-width="1"></circle>
+              <line x1="84" y1="2" x2="84" y2="166" stroke="#1E2A1F" stroke-width="1"></line>
+              <line x1="2" y1="84" x2="166" y2="84" stroke="#1E2A1F" stroke-width="1"></line>
+              <circle cx="84" cy="84" r="3" fill="#1E2A1F"></circle>
+              <line
+                id="hitLine"
+                x1="84"
+                y1="84"
+                x2="84"
+                y2="84"
+                stroke="#C24A0A"
+                stroke-width="1.5"
+                stroke-dasharray="3 3"
+              ></line>
+              <circle id="hitDot" cx="84" cy="84" r="7" fill="#C24A0A"></circle>
+              <text id="padScale" x="84" y="160" text-anchor="middle" font-size="10" fill="#4A5547"></text>
+            </svg>
+          </button>
+          <div class="miss">
+            <div class="grp">
+              <div class="seg dir sm" role="group" aria-label="Up or down" data-lkey="vDir">
+                <button type="button" data-v="high">High</button><button type="button" data-v="low">Low</button>
+              </div>
+              <label for="missV" class="sr">Up or down amount</label>
+              <input class="big" id="missV" inputmode="decimal" autocomplete="off" />
             </div>
-            <label for="missH" class="sr">Left or right amount</label>
-            <input class="big" id="missH" inputmode="decimal" autocomplete="off" />
+            <div class="grp">
+              <div class="seg dir sm" role="group" aria-label="Left or right" data-lkey="hDir">
+                <button type="button" data-v="left">Left</button><button type="button" data-v="right">Right</button>
+              </div>
+              <label for="missH" class="sr">Left or right amount</label>
+              <input class="big" id="missH" inputmode="decimal" autocomplete="off" />
+            </div>
           </div>
         </div>
       </div>
@@ -579,6 +638,19 @@
       <p class="hint" id="reRounds"></p>
       <div class="tools"><button type="button" class="ghost small-btn" id="reCleaned">Mark cleaned now</button></div>
 
+      <div class="sec">Notes</div>
+      <div class="rows">
+        <div class="fld">
+          <label for="reNotes">Bits to add or change later</label>
+          <textarea
+            class="txt"
+            id="reNotes"
+            rows="4"
+            placeholder="Like: try 44.5 gr next, new bipod, check scope rings"
+          ></textarea>
+        </div>
+      </div>
+
       <p class="err" id="reErr" role="status"></p>
       <div class="btns">
         <button type="button" class="danger" id="reDel">Delete</button>
@@ -976,7 +1048,32 @@
     <!-- SETTINGS: calibres, Dropbox sync, backup -->
     <main class="view" id="vSync" hidden>
       <div class="top"><h1>Settings</h1></div>
-      <div class="sec" style="margin-top: 0">Calibres and certificate limits</div>
+      <div class="sec" style="margin-top: 0">Design</div>
+      <div class="looks" id="lookPick" role="radiogroup" aria-label="Design">
+        <button type="button" role="radio" data-look="orig">
+          <span class="sw sw-orig" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="t"
+            ><span class="n">Original</span><span class="s">Turret dials, then the full results.</span></span
+          >
+        </button>
+        <button type="button" role="radio" data-look="a">
+          <span class="sw sw-a" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="t"
+            ><span class="n">Field instrument</span
+            ><span class="s">Clicks update as you type, with − and + buttons.</span></span
+          >
+        </button>
+        <button type="button" role="radio" data-look="b">
+          <span class="sw sw-b" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="t"
+            ><span class="n">Range card</span
+            ><span class="s">Your dope card on the Dial. Tap a range to dial it.</span></span
+          >
+        </button>
+      </div>
+      <p class="hint">Night mode (the moon on the Dial) works with all three.</p>
+
+      <div class="sec" style="margin-top: 32px">Calibres and certificate limits</div>
       <div id="calList2"></div>
       <button type="button" class="ghost small-btn add" id="addCal">Add calibre</button>
       <p class="hint">
@@ -1194,6 +1291,7 @@
     <script src="js/cals.js"></script>
     <script src="js/chrono.js"></script>
     <script src="js/log.js"></script>
+    <script src="js/looks.js"></script>
     <script src="js/backup.js"></script>
     <script src="js/sync.js"></script>
     <script src="js/main.js"></script>

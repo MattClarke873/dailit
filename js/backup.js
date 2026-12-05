@@ -2,7 +2,7 @@
 "use strict";
 
 /* Phone-only settings that go in a backup. Dropbox keys stay out. */
-var BK_LOCAL = ["active", "distU", "missU", "windU", "card", "air", "theme"];
+var BK_LOCAL = ["active", "distU", "missU", "windU", "card", "air", "theme", "look"];
 
 function paintBackup() {
   var t = "",

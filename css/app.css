@@ -5,6 +5,72 @@
   font-stretch: 62% 125%;
   font-display: block;
 }
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra-700.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-400.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-700.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlowc-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlowc-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlowc-700.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("../fonts/zilla-500.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("../fonts/zilla-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("../fonts/zilla-700.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
 :root {
   --ground: #e4e7dc;
   --paper: #f2f4ee;
@@ -24,6 +90,59 @@
   --ok: #2f6b3a;
   --wait: #8a6d1e;
   --tabh: 64px;
+  --lcd: #bcc5a9;
+  --lcd-ink: #161a12;
+  --lcd-rule: #a3ac8f;
+  --font: Archivo, system-ui, -apple-system, sans-serif;
+  --font-head: var(--font);
+  --radius: 28px;
+}
+/* Option A, Field instrument: tan body, dark steel controls, an LCD readout. */
+:root[data-look="a"] {
+  --ground: #b59d78;
+  --paper: #cdb894;
+  --ink: #1e1c17;
+  --muted: #3a3124;
+  --rule: #8f7b5a;
+  --chip: #2e2b24;
+  --seg-off: #e8dfcb;
+  --seg-on: #e8dfcb;
+  --accent: #f26b1d;
+  --accent-text: #7a2c04;
+  --on-accent: #1e1c17;
+  --steel: #2e2b24;
+  --steel-2: #3a362d;
+  --steel-rim: #4f4839;
+  --tick: #cfc5ad;
+  --dial-text: #e8dfcb;
+  --ok: #2c5a26;
+  --wait: #6b4f10;
+  --font: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-head: "Chakra Petch", system-ui, sans-serif;
+  --radius: 14px;
+}
+/* Option B, Range card: graph paper, pencil red, square boxes. */
+:root[data-look="b"] {
+  --ground: #e3d9a5;
+  --paper: #ece4b8;
+  --ink: #26261f;
+  --muted: #3c3c32;
+  --rule: #a9a27a;
+  --chip: #d4c98f;
+  --seg-on: #f4eed0;
+  --accent: #b0141c;
+  --accent-text: #9a1018;
+  --on-accent: #fff;
+  --steel: #26261f;
+  --steel-2: #33332a;
+  --steel-rim: #4a4a3e;
+  --tick: #cfc8a0;
+  --dial-text: #f4eed0;
+  --ok: #2f5a2a;
+  --wait: #6b5410;
+  --font: "Zilla Slab", Georgia, serif;
+  --font-head: "Barlow Condensed", system-ui, sans-serif;
+  --radius: 0px;
 }
 /* Night: red on black, to keep night vision at dawn and dusk. */
 :root[data-theme="night"] {
@@ -44,6 +163,10 @@
   --seg-on: #3d1410;
   --ok: #a83526;
   --wait: #6e2418;
+  --seg-off: #a83526;
+  --lcd: #1a0806;
+  --lcd-ink: #ff5a3c;
+  --lcd-rule: #3d1410;
 }
 
 /* The drawings (dial, wind clock, target pad, turrets, reticle) are written with day colours.
@@ -94,11 +217,7 @@ body {
   color: var(--ink);
 }
 body {
-  font-family:
-    Archivo,
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: var(--font);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1069,9 +1188,550 @@ table.card tr.trans td:first-child {
   color: var(--accent-text);
 }
 
+/* ===== the three designs: shared parts ===== */
+.stepb {
+  display: none;
+}
+.readout .lcd {
+  background: var(--lcd);
+  color: var(--lcd-ink);
+}
+.dial-acts,
+.rc-acts {
+  display: flex;
+  gap: 10px;
+}
+.dial-acts > *,
+.rc-acts > * {
+  flex: 1;
+}
+.dial-acts {
+  margin-top: 16px;
+}
+.dial-acts > * {
+  height: 52px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.note-line {
+  font-style: italic;
+}
+/* Settings: design picker */
+.looks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.looks button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  min-height: 64px;
+}
+.looks button[aria-checked="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.looks .t {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.looks .n {
+  font-weight: 700;
+  font-size: 17px;
+}
+.looks button[aria-checked="true"] .n::after {
+  content: " ✓";
+  color: var(--accent-text);
+}
+.looks .s {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.looks .sw {
+  display: flex;
+  flex: none;
+  width: 54px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+}
+.looks .sw i {
+  flex: 1;
+}
+.sw-orig i:nth-child(1) {
+  background: #e4e7dc;
+}
+.sw-orig i:nth-child(2) {
+  background: #2b2e2b;
+}
+.sw-orig i:nth-child(3) {
+  background: #c24a0a;
+}
+.sw-a i:nth-child(1) {
+  background: #b59d78;
+}
+.sw-a i:nth-child(2) {
+  background: #bcc5a9;
+}
+.sw-a i:nth-child(3) {
+  background: #f26b1d;
+}
+.sw-b i:nth-child(1) {
+  background: #e3d9a5;
+}
+.sw-b i:nth-child(2) {
+  background: #26261f;
+}
+.sw-b i:nth-child(3) {
+  background: #b0141c;
+}
+
+/* headings and numbers use the design's display face */
+h1,
+h2,
+.sec,
+.tab,
+.sys button,
+.num,
+.big,
+.go,
+.turret .val,
+.dial .n,
+.rifle .n {
+  font-family: var(--font-head);
+}
+:root:not([data-look="orig"]) .go,
+:root:not([data-look="orig"]) .solid,
+:root:not([data-look="orig"]) .ghost,
+:root:not([data-look="orig"]) .danger,
+:root:not([data-look="orig"]) .small-btn {
+  border-radius: var(--radius);
+}
+
+/* ===== Option A: Field instrument ===== */
+:root[data-look="a"] svg text {
+  font-family: "Chakra Petch", sans-serif;
+}
+:root[data-look="a"] h1 {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+:root[data-look="a"] .num {
+  font-stretch: normal;
+}
+:root[data-look="a"] .sys {
+  border: 0;
+  background: var(--steel);
+  border-radius: 10px;
+  padding: 3px;
+}
+:root[data-look="a"] .sys button {
+  color: var(--dial-text);
+  border-radius: 8px;
+  font-weight: 700;
+}
+:root[data-look="a"] .sys button[aria-pressed="true"] {
+  background: var(--dial-text);
+  color: var(--steel);
+}
+:root[data-look="a"] .seg {
+  background: var(--chip);
+  border-radius: 10px;
+}
+:root[data-look="a"] .seg button {
+  color: var(--seg-off);
+  border-radius: 8px;
+}
+:root[data-look="a"] .seg button[aria-pressed="true"] {
+  background: var(--seg-on);
+  color: var(--ink);
+}
+:root[data-look="a"] .seg.dir button[aria-pressed="true"] {
+  color: var(--accent-text);
+}
+:root[data-look="a"] .round {
+  border: 0;
+  background: var(--steel);
+  color: var(--dial-text);
+  border-radius: 10px;
+}
+:root[data-look="a"] .round[aria-pressed="true"] {
+  background: var(--dial-text);
+  color: var(--steel);
+}
+:root[data-look="a"] .readout {
+  margin-top: 12px;
+  background: var(--steel);
+  border-radius: 18px;
+  padding: 10px;
+}
+:root[data-look="a"] .readout .lcd {
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+.ro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ro-grid > div + div {
+  border-left: 2px solid var(--lcd-rule);
+  padding-left: 14px;
+}
+.readout .k {
+  font-size: 14px;
+  opacity: 0.85;
+}
+.readout .v {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 68px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.readout .x {
+  font-size: 15px;
+}
+.ro-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--lcd-rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.ro-foot .warn {
+  font-weight: 700;
+}
+:root[data-look="a"] .stepb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--steel);
+  color: var(--dial-text);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+:root[data-look="a"] .row {
+  gap: 6px;
+}
+:root[data-look="a"] .row label {
+  white-space: nowrap;
+}
+:root[data-look="a"] .stepb {
+  width: 42px;
+}
+:root[data-look="a"] .seg button {
+  min-width: 36px;
+}
+#roMach {
+  white-space: nowrap;
+}
+:root[data-look="a"] #dist,
+:root[data-look="a"] #ang,
+:root[data-look="a"] #windS {
+  text-align: center;
+  background: var(--paper);
+  border: 2px solid var(--steel);
+  border-radius: 12px;
+  height: 46px;
+  width: 72px;
+}
+:root[data-look="a"] #ang,
+:root[data-look="a"] #windS {
+  width: 64px;
+}
+:root[data-look="a"] .row {
+  flex-wrap: wrap;
+}
+:root[data-look="a"] #measAng {
+  margin: 0 0 10px auto;
+}
+:root[data-look="a"] .wind-r .line {
+  gap: 8px;
+}
+:root[data-look="a"] .rifle {
+  border-top: 0;
+}
+:root[data-look="a"] .rows > .row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+:root[data-look="a"] .solid {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+}
+:root[data-look="a"] .ghost {
+  border: 2px solid var(--steel);
+}
+:root[data-look="a"] .tabs {
+  background: var(--steel);
+  border-top: 0;
+}
+:root[data-look="a"] .tab {
+  color: var(--dial-text);
+}
+:root[data-look="a"] .tab[aria-current="page"] {
+  color: var(--steel);
+}
+:root[data-look="a"] .tab[aria-current="page"]::before {
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  right: 6px;
+  height: auto;
+  background: var(--dial-text);
+  border-radius: 10px;
+  z-index: -1;
+}
+:root[data-look="a"] .tab {
+  z-index: 0;
+}
+:root[data-look="a"] .looks button,
+:root[data-look="a"] .looks .sw {
+  border-radius: 12px;
+}
+
+/* ===== Option B: Range card ===== */
+:root[data-look="b"] body {
+  background-image: repeating-linear-gradient(0deg, transparent 0 23px, rgba(110, 140, 120, 0.26) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(110, 140, 120, 0.26) 23px 24px);
+  background-attachment: fixed;
+}
+:root[data-look="b"] body {
+  font-variant-numeric: lining-nums;
+}
+:root[data-look="b"] .rc-row,
+:root[data-look="b"] .num,
+:root[data-look="b"] .big {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+:root[data-look="b"] svg text {
+  font-family: "Barlow Condensed", sans-serif;
+}
+:root[data-look="b"] h1 {
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0;
+}
+:root[data-look="b"] .num,
+:root[data-look="b"] .big {
+  font-family: "Zilla Slab", serif;
+  font-stretch: normal;
+}
+:root[data-look="b"] .sys,
+:root[data-look="b"] .round,
+:root[data-look="b"] .seg,
+:root[data-look="b"] .seg button,
+:root[data-look="b"] .looks button,
+:root[data-look="b"] .looks .sw {
+  border-radius: 0;
+}
+:root[data-look="b"] .sys {
+  border-width: 2px;
+}
+:root[data-look="b"] .sys button,
+:root[data-look="b"] .seg button {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 16px;
+}
+:root[data-look="b"] .seg {
+  background: transparent;
+  border: 2px solid var(--ink);
+  padding: 0;
+}
+:root[data-look="b"] .seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ground);
+}
+:root[data-look="b"] .seg.dir button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:root[data-look="b"] .round {
+  border-width: 2px;
+}
+:root[data-look="b"] .rifle,
+:root[data-look="b"] .rcard .rc,
+:root[data-look="b"] .rows {
+  background: var(--ground);
+}
+:root[data-look="b"] .rifle {
+  border: 2px solid var(--ink);
+  padding: 8px 10px;
+}
+:root[data-look="b"] .rifle.air {
+  border-top: 0;
+}
+:root[data-look="b"] .rifle .chg {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  padding: 8px 10px;
+  color: var(--ink);
+}
+:root[data-look="b"] .rifle .n {
+  font-family: "Zilla Slab", serif;
+}
+:root[data-look="b"] .solid {
+  background: var(--ink);
+  color: var(--ground);
+  border: 0;
+}
+:root[data-look="b"] .ghost {
+  border: 2px solid var(--ink);
+  background: transparent;
+}
+:root[data-look="b"] .solid,
+:root[data-look="b"] .ghost,
+:root[data-look="b"] .go {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 18px;
+}
+:root[data-look="b"] .go {
+  background: var(--ink);
+  color: var(--ground);
+}
+:root[data-look="b"] .tabs {
+  background: var(--ground);
+  border-top: 2px solid var(--ink);
+}
+:root[data-look="b"] .tab {
+  font-size: 14px;
+}
+:root[data-look="b"] .tab[aria-current="page"]::before {
+  top: auto;
+  bottom: 8px;
+  height: 3px;
+  background: var(--accent);
+}
+.rcard {
+  margin-top: 14px;
+}
+.rc {
+  border: 2px solid var(--ink);
+}
+.rc-other {
+  margin-top: 10px;
+}
+.rc-cap {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 4px 10px 0;
+  color: var(--muted);
+}
+.rc-row {
+  display: grid;
+  grid-template-columns: 62px 1fr 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  font: inherit;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  cursor: pointer;
+}
+.rc > .rc-row:last-child {
+  border-bottom: 0;
+}
+.rc-h span:first-child,
+.rc-row .r {
+  text-align: left;
+  font-weight: 700;
+}
+.rc-row .oor {
+  grid-column: 2 / 5;
+  color: var(--muted);
+}
+.rc-row.trans .r {
+  color: var(--accent-text);
+}
+.rc-h {
+  min-height: 32px;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: default;
+}
+.rc-sel {
+  padding: 4px 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.rc > .rc-sel:last-child {
+  border-bottom: 0;
+}
+.rc-sel .rc-row {
+  padding: 0;
+  border: 0;
+  cursor: default;
+}
+.rc-sel.trans .rc-row .r {
+  color: var(--accent-text);
+}
+.rc-big {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.05;
+  color: var(--accent-text);
+}
+.rc-hold {
+  margin: 6px 0 10px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.rc-acts > * {
+  height: 46px;
+}
+:root[data-theme="night"] .rc-sel {
+  background: transparent;
+}
+:root[data-theme="night"] body {
+  background-image: none;
+}
+
 @media print {
   /* always print in day colours */
-  :root[data-theme="night"] {
+  :root[data-theme="night"],
+  :root[data-look] {
     --ground: #e4e7dc;
     --paper: #f2f4ee;
     --ink: #1e2a1f;
@@ -1086,6 +1746,7 @@ table.card tr.trans td:first-child {
   html,
   body {
     background: #fff;
+    background-image: none;
   }
   body * {
     visibility: hidden;

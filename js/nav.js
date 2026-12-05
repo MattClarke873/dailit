@@ -37,6 +37,7 @@ function openView(v) {
   if (v === "vSync") {
     paintSync();
     renderCals();
+    paintLookPick();
   }
   show(v);
 }

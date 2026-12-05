@@ -27,6 +27,7 @@ var L = {
   dopeTab: "card",
   card: { from: "50", to: "400", step: "50", u: "m", wind: "10" },
   theme: "day",
+  look: "orig",
   dbxKey: "",
   dbx: null,
   lastSync: 0,
